@@ -10,7 +10,7 @@ REFERENCE_TURN_MONTHS = 6
 REFERENCE_TURN_YEARS = REFERENCE_TURN_MONTHS / MONTHS_PER_YEAR
 
 # Change this one value to select the default duration of a simulation turn.
-TURN_MONTHS = 3
+TURN_MONTHS = 6
 
 
 def month_word(months: int) -> str:
