@@ -53,6 +53,7 @@ GROUP_NAMES: dict[ExtractionGroup, str] = {
     ExtractionGroup.FERTILIZERS: "Удобрения",
     ExtractionGroup.AGRICULTURAL_TOOLS: "Орудия труда СХ",
     ExtractionGroup.UNIQUE: "Уникальные ресурсы",
+    ExtractionGroup.TOOLS_AND_EQUIPMENT: "Инструменты и оборудование"
 }
 
 

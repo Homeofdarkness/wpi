@@ -90,6 +90,7 @@ class ExtractionGroup(StrEnum):
     FERTILIZERS = "fertilizers"
     AGRICULTURAL_TOOLS = "agricultural_tools"
     UNIQUE = "unique"
+    TOOLS_AND_EQUIPMENT = "tools_and_equipment"
 
 
 class IndustrialStage(StrEnum):

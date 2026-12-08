@@ -87,6 +87,7 @@ GROUP_PROFILES: dict[ExtractionGroup, ExtractionGroupProfile] = {
     ExtractionGroup.FERTILIZERS: ExtractionGroupProfile(0.55, 8_000),
     ExtractionGroup.AGRICULTURAL_TOOLS: ExtractionGroupProfile(0.45, 9_000),
     ExtractionGroup.UNIQUE: ExtractionGroupProfile(0.70, 20_000, 0.75),
+    ExtractionGroup.TOOLS_AND_EQUIPMENT: ExtractionGroupProfile(0.45, 9_000),
 }
 
 
