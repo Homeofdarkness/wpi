@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from functions.inbuilt import sigmoid, tanh
+from functions.inbuilt import interpolate, sigmoid, tanh
 from functions.time_models import TURN_SCALE
 
 
@@ -73,25 +73,44 @@ def stability_coefficient(
 ) -> float:
     if population <= 0:
         raise ValueError("Численность населения должна быть положительной")
-    med_waste_per_million = med_waste / population * 1_000_000
-    ranges = (
-        (3, 80, 1.1, 1.1),
-        (3, 70, 0.95, 1.00),
-        (4, 45, 0.92, 0.94),
-        (6, 40, 0.88, 0.91),
-        (8, 30, 0.80, 0.87),
-        (10, 20, 0.72, 0.79),
-        (13, 10, 0.60, 0.71),
-        (float("inf"), 5, 0.1, 0.2),
+
+    med_waste_per_million = max(0.0, med_waste) / population * 1_000_000
+    base = interpolate(
+        med_waste_per_million,
+        (
+            (0, 0.25),
+            (2, 0.36),
+            (5, 0.52),
+            (8, 0.65),
+            (10, 0.72),
+            (15, 0.80),
+            (20, 0.85),
+            (30, 0.91),
+            (45, 0.96),
+            (70, 1.03),
+            (80, 1.10),
+        ),
     )
-    for max_jobless, min_waste, minimum, maximum in ranges:
-        if med_waste_per_million >= min_waste and (
-            jobless_level <= max_jobless or poor_level <= max_jobless * 1.3
-        ):
-            return round((minimum + maximum) / 2, 3)
-    if poor_level < 56 or med_waste < 36:
-        return 0.48
-    return 0.01
+
+    social_stress = (
+        0.55 * max(0.0, jobless_level) + 0.45 * max(0.0, poor_level) / 1.3
+    )
+    penalty = interpolate(
+        social_stress,
+        (
+            (0, 0.00),
+            (3, 0.00),
+            (6, 0.025),
+            (10, 0.06),
+            (13, 0.09),
+            (20, 0.17),
+            (35, 0.30),
+            (55, 0.45),
+            (100, 0.65),
+        ),
+    )
+
+    return round(base * (1.0 - penalty), 3)
 
 
 def agriculture_income_factor(food_security: float) -> float:

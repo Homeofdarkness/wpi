@@ -55,3 +55,18 @@ def gaussian_kernel(value: float) -> float:
 
 def safe_div(numerator: float, denominator: float) -> float:
     return numerator / denominator if denominator != 0 else 0.0
+
+
+def interpolate(
+    value: float,
+    points: tuple[tuple[float, float], ...],
+) -> float:
+    if value <= points[0][0]:
+        return points[0][1]
+
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        if value <= x1:
+            fraction = (value - x0) / (x1 - x0)
+            return y0 + (y1 - y0) * fraction
+
+    return points[-1][1]
