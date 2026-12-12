@@ -5,7 +5,6 @@ These centralize field groups/names/regex patterns and reduce duplication betwee
 from __future__ import annotations
 
 from copy import deepcopy
-from typing import Any, Dict, List
 
 
 MODES = ['basic', 'atterium', 'isf']
@@ -75,7 +74,7 @@ ISF_FIELD_GROUPS = {
     ]
 }
 
-COMMON_FIELD_NAMES: Dict[str, str] = {
+COMMON_FIELD_NAMES: dict[str, str] = {
     'agriculture_deceases': 'Хвори сельхоза (%)',
     'agriculture_development': 'Развитость сельского хозяйства (%)',
     'agriculture_efficiency': 'Эффективность сельского хозяйства (%)',
@@ -95,9 +94,9 @@ COMMON_FIELD_NAMES: Dict[str, str] = {
     'overstock_percent': 'Изъять из потребления (%)',
     'food_supplies': 'Запасы пищи (по дефолту 0, но можно задать другие значения)',
 }
-BASIC_FIELD_NAMES: Dict[str, str] = {}
-ATTERIUM_FIELD_NAMES: Dict[str, str] = {}
-ISF_FIELD_NAMES: Dict[str, str] = {
+BASIC_FIELD_NAMES: dict[str, str] = {}
+ATTERIUM_FIELD_NAMES: dict[str, str] = {}
+ISF_FIELD_NAMES: dict[str, str] = {
     'empire_land_unmastery': 'Неосвоенность земель Империи'
 }
 
@@ -120,14 +119,13 @@ def _mode_dict(mode: str, *, kind: str):
     raise ValueError(f"Unknown kind: {kind}")
 
 
-def build_field_groups(mode: str) -> Dict[str, List[str]]:
+def build_field_groups(mode: str) -> dict[str, list[str]]:
     base = deepcopy(COMMON_FIELD_GROUPS)
     base.update(deepcopy(_mode_dict(mode, kind="groups")))
     return base
 
 
-def build_field_names(mode: str) -> Dict[str, str]:
+def build_field_names(mode: str) -> dict[str, str]:
     base = deepcopy(COMMON_FIELD_NAMES)
     base.update(deepcopy(_mode_dict(mode, kind="names")))
     return base
-

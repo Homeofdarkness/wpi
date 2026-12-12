@@ -1,8 +1,16 @@
-from typing import Tuple, List
 
 from functions.agriculture_models import AgricultureDevelopmentModel
-from functions.economy_models import BranchIncomeModel, PopulationGrowthModel, TradePotentialModel
-from functions.industry_models import CivilEfficiencyLogisticModel, CivilUsageModel, IndustryBasicStatsModel, IndustryCoefficientModel
+from functions.economy_models import (
+    BranchIncomeModel,
+    PopulationGrowthModel,
+    TradePotentialModel,
+)
+from functions.industry_models import (
+    CivilEfficiencyLogisticModel,
+    CivilUsageModel,
+    IndustryBasicStatsModel,
+    IndustryCoefficientModel,
+)
 from functions.society_models import SocietyDeclineModel, SuccessChanceModel
 
 
@@ -40,7 +48,7 @@ class BasicStatsFunctions:
     def calculate_industry_basic_stats(industry_coefficient: float,
                                        civil_usage: float,
                                        standardization: float) -> \
-            Tuple[float, float, float]:
+            tuple[float, float, float]:
         return IndustryBasicStatsModel.calculate(
             industry_coefficient,
             civil_usage,
@@ -100,13 +108,13 @@ class BasicStatsFunctions:
     # Agriculture
     @staticmethod
     def calculate_approximate_agriculture_efficiency(
-            securities: List[float]) -> float:
+            securities: list[float]) -> float:
         return AgricultureDevelopmentModel.approximate_efficiency(securities)
 
     @classmethod
     def calculate_approximate_food_security(cls, biome_richness: float,
                                             overproduction_effects: int,
-                                            securities: List[float]) -> float:
+                                            securities: list[float]) -> float:
         return AgricultureDevelopmentModel.approximate_food_security(
             biome_richness,
             overproduction_effects,
@@ -117,7 +125,7 @@ class BasicStatsFunctions:
     def calculate_agriculture_development(
             cls,
             approximate_food_security: float,
-            securities: List[float]
+            securities: list[float]
     ) -> float:
         return AgricultureDevelopmentModel.approximate_development(
             approximate_food_security,

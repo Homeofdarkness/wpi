@@ -64,7 +64,7 @@ def interpolate(
     if value <= points[0][0]:
         return points[0][1]
 
-    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+    for (x0, y0), (x1, y1) in zip(points, points[1:], strict=False):
         if value <= x1:
             fraction = (value - x0) / (x1 - x0)
             return y0 + (y1 - y0) * fraction

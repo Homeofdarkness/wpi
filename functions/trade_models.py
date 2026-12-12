@@ -58,20 +58,20 @@ def legacy_forex_score(features: ForexFeatures) -> float:
     )
     bias = 0.7665364725212972
     return (
-        features.stability * weights[0]
-        + features.income * weights[1]
-        + features.wastes * weights[2]
-        + features.budget * weights[3]
-        + features.trade_rank * weights[4]
-        + features.trade_efficiency * weights[5]
-        + features.trade_overload * weights[6]
-        + features.industry_efficiency * weights[7]
-        + features.state_apparatus_efficiency * weights[8]
-        + features.contentment * weights[9]
-        + features.poor_level * weights[10]
-        + features.jobless_level * weights[11]
-        + features.control_balance * weights[12]
-        + bias
+            features.stability * weights[0]
+            + features.income * weights[1]
+            + features.wastes * weights[2]
+            + features.budget * weights[3]
+            + features.trade_rank * weights[4]
+            + features.trade_efficiency * weights[5]
+            + features.trade_overload * weights[6]
+            + features.industry_efficiency * weights[7]
+            + features.state_apparatus_efficiency * weights[8]
+            + features.contentment * weights[9]
+            + features.poor_level * weights[10]
+            + features.jobless_level * weights[11]
+            + features.control_balance * weights[12]
+            + bias
     )
 
 
@@ -98,13 +98,13 @@ def normalized_forex_score(features: ForexFeatures) -> float:
     macro_balance = income_signal - 0.85 * wastes_signal + 0.35 * budget_signal
     overload_drag = _clip(features.trade_overload / 180, 0.0, 1.2)
     score = (
-        1.22
-        + 0.95 * macro_strength
-        + 0.34 * macro_balance
-        + 0.18 * trade_bonus
-        + 0.12 * control_bonus
-        - 0.58 * social_drag
-        - 0.22 * overload_drag
+            1.22
+            + 0.95 * macro_strength
+            + 0.34 * macro_balance
+            + 0.18 * trade_bonus
+            + 0.12 * control_bonus
+            - 0.58 * social_drag
+            - 0.22 * overload_drag
     )
     return _clip(score, 1.0, 4.5)
 
@@ -124,8 +124,8 @@ def forex_course(features: ForexFeatures) -> float:
         0.97,
     )
     result = (
-        legacy_score * (1.0 - normalized_weight)
-        + normalized_score * normalized_weight
+            legacy_score * (1.0 - normalized_weight)
+            + normalized_score * normalized_weight
     )
     return round(_clip(result, 1.0, 5.0), 4)
 
@@ -159,10 +159,10 @@ def allegorization_economy_factor(percent: float) -> float:
 
 
 def effective_quality_shares(
-    high_quality_percent: float,
-    mid_quality_percent: float,
-    low_quality_percent: float,
-    industrial_strain: float,
+        high_quality_percent: float,
+        mid_quality_percent: float,
+        low_quality_percent: float,
+        industrial_strain: float,
 ) -> tuple[float, float, float]:
     """Return temporary trade quality shares without mutating country stats.
 
@@ -190,26 +190,26 @@ def effective_quality_shares(
 
 
 def quality_shares_from_readiness(
-    industrial_readiness: float,
+        industrial_readiness: float,
 ) -> tuple[float, float, float]:
     """Derive the complete goods-quality mix from industrial readiness."""
     readiness = _clip(float(industrial_readiness) / 100.0, 0.0, 1.0)
-    high = 100.0 * readiness**2
+    high = 100.0 * readiness ** 2
     middle = 200.0 * readiness * (1.0 - readiness)
     low = 100.0 - high - middle
     return high, middle, low
 
 
 def trade_income(
-    trade_potential: float,
-    trade_usage: int,
-    trade_efficiency: float,
-    trade_wastes: float,
-    high_quality_percent: float,
-    mid_quality_percent: float,
-    low_quality_percent: float,
-    forex: float,
-    valgery: float,
+        trade_potential: float,
+        trade_usage: int,
+        trade_efficiency: float,
+        trade_wastes: float,
+        high_quality_percent: float,
+        mid_quality_percent: float,
+        low_quality_percent: float,
+        forex: float,
+        valgery: float,
 ) -> float:
     safe_potential = max(float(trade_potential or 0), 1.0)
     safe_usage = max(int(trade_usage), 0)
@@ -221,18 +221,18 @@ def trade_income(
     overload_blend = _smoothstep(0.95, 1.35, load_ratio)
     overload_ratio = max(0.0, load_ratio - 1.0)
     quality_normal = (
-        2.6 * high_quality_percent
-        + 1.8 * mid_quality_percent
-        + low_quality_percent
+            2.6 * high_quality_percent
+            + 1.8 * mid_quality_percent
+            + low_quality_percent
     )
     quality_overloaded = (
-        2.25 * high_quality_percent
-        + 1.55 * mid_quality_percent
-        + 0.72 * low_quality_percent
+            2.25 * high_quality_percent
+            + 1.55 * mid_quality_percent
+            + 0.72 * low_quality_percent
     )
     quality_factor = (
-        quality_normal * (1 - overload_blend)
-        + quality_overloaded * overload_blend
+            quality_normal * (1 - overload_blend)
+            + quality_overloaded * overload_blend
     )
     route_component = safe_usage / (38.0 + 20.0 * overload_blend)
     efficiency_factor = safe_efficiency / (100.0 + 45.0 * overload_blend)
@@ -240,10 +240,14 @@ def trade_income(
     if overload_ratio > 0:
         overload_penalty = 1.0 / (1.0 + 0.85 * overload_ratio)
         currency_factor = valgery_factor + 1.0 / safe_forex * (
-            1.0 - valgery_factor
+                1.0 - valgery_factor
         )
         forex_blend = _smoothstep(0.0, 0.6, overload_ratio)
         result *= overload_penalty * (
-            1.0 + (currency_factor - 1.0) * forex_blend
+                1.0 + (currency_factor - 1.0) * forex_blend
         )
+
+    # Legenda Simfeoo: доход с торговли должен давать на 30-40% больше
+    result *= 1.35
+
     return round(max(result, 0.0), 4)

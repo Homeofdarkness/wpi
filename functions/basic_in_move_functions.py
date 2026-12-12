@@ -1,4 +1,3 @@
-from typing import List, Tuple
 
 from functions.agriculture_models import (
     AdditionalWastesModel,
@@ -39,7 +38,7 @@ class BasicInMoveFunctions(BaseInMoveFunctions):
 
     @staticmethod
     def calculate_expected_logistic_wastes(
-            government_wastes: List[float]) -> float:
+            government_wastes: list[float]) -> float:
         return LogisticsModel.expected_wastes(government_wastes)
 
     @staticmethod
@@ -48,7 +47,7 @@ class BasicInMoveFunctions(BaseInMoveFunctions):
         return CulturalCoefficientModel.calculate(cultural_level, egocentrism_development)
 
     @staticmethod
-    def calculate_contentment_coefficients(contentment: int) -> Tuple[
+    def calculate_contentment_coefficients(contentment: int) -> tuple[
         float, float]:
         return ContentmentModel.coefficients(contentment)
 
@@ -79,7 +78,7 @@ class BasicInMoveFunctions(BaseInMoveFunctions):
     def calculate_agriculture_wastes(
             cls,
             workers_count: int,
-            securities: List[float],
+            securities: list[float],
             husbandry: float,
             livestock: float,
             others: float
@@ -94,7 +93,7 @@ class BasicInMoveFunctions(BaseInMoveFunctions):
 
     @staticmethod
     def calculate_agriculture_development(
-            securities: List[float],
+            securities: list[float],
             workers_count: int,
             population_count: int,
             biome_richness: float,
@@ -116,7 +115,7 @@ class BasicInMoveFunctions(BaseInMoveFunctions):
 
     @staticmethod
     def calculate_agriculture_efficiency(
-            securities: List[float],
+            securities: list[float],
             biome_richness: float,
             husbandry: float,
             livestock: float,
@@ -151,7 +150,7 @@ class BasicInMoveFunctions(BaseInMoveFunctions):
     def calculate_food_income(
             cls,
             workers_count: int,
-            securities: List[float],
+            securities: list[float],
             overprotective_effects: float,
             agriculture_deceases: float,
             agriculture_natural_deceases: float,
@@ -253,7 +252,7 @@ class BasicInMoveFunctions(BaseInMoveFunctions):
 
     @staticmethod
     def calculate_industry_income(
-            gov_wastes: List[float],
+            gov_wastes: list[float],
             civil_usage: float,
             max_potential: float,
             expected_wastes: float
@@ -394,7 +393,7 @@ class BasicInMoveFunctions(BaseInMoveFunctions):
     def calculate_consumption_of_goods(population_count: int, trade_usage: int,
                                        trade_efficiency: float, tvr1: float,
                                        tvr2: float,
-                                       base_multiplier: float = 12.0) -> Tuple[
+                                       base_multiplier: float = 12.0) -> tuple[
         float, float]:
         return ConsumptionOfGoodsModel.calculate(
             population_count,
